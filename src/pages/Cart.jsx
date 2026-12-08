@@ -1,131 +1,127 @@
-import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Hero from '../components/Hero'
-
-const initialItems = [
-  { id: 1, img: 'product-1.png', name: 'Product 1', price: 49, qty: 1 },
-  { id: 2, img: 'product-2.png', name: 'Product 2', price: 49, qty: 1 },
-]
+import useScrollReveal from '../hooks/useScrollReveal'
+import { useCart } from '../context/CartContext'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Cart() {
-  const [items, setItems] = useState(initialItems)
+  const { items, total, changeQty, removeItem } = useCart()
+  const { t, price, num, localized, isRtl } = useLang()
   const navigate = useNavigate()
 
-  const changeQty = (id, delta) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, qty: Math.max(0, item.qty + delta) } : item
-      )
+  useScrollReveal()
+
+  if (items.length === 0) {
+    return (
+      <>
+        <Hero title={t('cart.title')} />
+        <div className="untree_co-section before-footer-section">
+          <div className="container">
+            <div className="cart-empty text-center">
+              <h2 className="section-title mb-3">{t('cart.emptyTitle')}</h2>
+              <p className="mb-4">{t('cart.emptyText')}</p>
+              <Link to="/shop" className="btn btn-primary">{t('cart.browse')}</Link>
+            </div>
+          </div>
+        </div>
+      </>
     )
   }
 
-  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0)
-
   return (
     <>
-      <Hero title="Cart" />
+      <Hero title={t('cart.title')} subtitle={t('cart.subtitle')} />
 
-      <div className="untree_co-section before-footer-section">
+      <div className="untree_co-section cart-section before-footer-section">
         <div className="container">
-          <div className="row mb-5">
-            <form className="col-md-12" method="post">
-              <div className="site-blocks-table">
-                <table className="table">
-                  <thead>
-                    <tr>
-                      <th className="product-thumbnail">Image</th>
-                      <th className="product-name">Product</th>
-                      <th className="product-price">Price</th>
-                      <th className="product-quantity">Quantity</th>
-                      <th className="product-total">Total</th>
-                      <th className="product-remove">Remove</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {items.map((item) => (
-                      <tr key={item.id}>
-                        <td className="product-thumbnail">
-                          <img src={`/images/${item.img}`} alt="Image" className="img-fluid" />
-                        </td>
-                        <td className="product-name">
-                          <h2 className="h5 text-black">{item.name}</h2>
-                        </td>
-                        <td>${item.price.toFixed(2)}</td>
-                        <td>
-                          <div className="input-group mb-3 d-flex align-items-center quantity-container" style={{ maxWidth: 120 }}>
-                            <div className="input-group-prepend">
-                              <button className="btn btn-outline-black decrease" type="button" onClick={() => changeQty(item.id, -1)}>&minus;</button>
-                            </div>
-                            <input type="text" className="form-control text-center quantity-amount" value={item.qty} readOnly />
-                            <div className="input-group-append">
-                              <button className="btn btn-outline-black increase" type="button" onClick={() => changeQty(item.id, 1)}>&plus;</button>
-                            </div>
-                          </div>
-                        </td>
-                        <td>${(item.price * item.qty).toFixed(2)}</td>
-                        <td><a href="#" className="btn btn-black btn-sm">X</a></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </form>
-          </div>
+          <div className="row gx-lg-5">
+            <div className="col-lg-8 mb-5 mb-lg-0 reveal">
+              <ul className="cart-list list-unstyled">
+                {items.map((item) => {
+                  // Cart lines carry both names; localized() falls back to the
+                  // English one for entries saved before Arabic existed.
+                  const name = localized(item, 'name')
+                  return (
+                    <li className="cart-row" key={item.id}>
+                      <Link to={`/shop/product/${item.id}`} className="cart-row-thumb">
+                        <img src={item.img} alt={name} />
+                      </Link>
 
-          <div className="row">
-            <div className="col-md-6">
-              <div className="row mb-5">
-                <div className="col-md-6 mb-3 mb-md-0">
-                  <button className="btn btn-black btn-sm btn-block">Update Cart</button>
-                </div>
-                <div className="col-md-6">
-                  <button className="btn btn-outline-black btn-sm btn-block">Continue Shopping</button>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-md-12">
-                  <label className="text-black h4" htmlFor="coupon">Coupon</label>
-                  <p>Enter your coupon code if you have one.</p>
-                </div>
-                <div className="col-md-8 mb-3 mb-md-0">
-                  <input type="text" className="form-control py-3" id="coupon" placeholder="Coupon Code" />
-                </div>
-                <div className="col-md-4">
-                  <button className="btn btn-black">Apply Coupon</button>
-                </div>
-              </div>
+                      <div className="cart-row-info">
+                        <Link to={`/shop/product/${item.id}`} className="cart-row-name">{name}</Link>
+                        <span className="cart-row-unit">{t('cart.each', { price: price(item.price) })}</span>
+                      </div>
+
+                      <div className="cart-qty" role="group" aria-label={t('cart.quantityFor', { name })}>
+                        <button
+                          type="button"
+                          className="cart-qty-btn"
+                          onClick={() => changeQty(item.id, -1)}
+                          aria-label={t('cart.decreaseOf', { name })}
+                        >
+                          &minus;
+                        </button>
+                        <span className="cart-qty-value" aria-live="polite">{num(item.qty)}</span>
+                        <button
+                          type="button"
+                          className="cart-qty-btn"
+                          onClick={() => changeQty(item.id, 1)}
+                          aria-label={t('cart.increaseOf', { name })}
+                        >
+                          +
+                        </button>
+                      </div>
+
+                      <span className="cart-row-total">{price(item.price * item.qty)}</span>
+
+                      <button
+                        type="button"
+                        className="cart-row-remove"
+                        onClick={() => removeItem(item.id)}
+                        aria-label={t('cart.removeOf', { name })}
+                      >
+                        <span className="fa-solid fa-xmark" aria-hidden="true"></span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <Link to="/shop" className="cart-continue">
+                {/* "Back" points the way the language came from. */}
+                <span className={`fa-solid fa-arrow-${isRtl ? 'right' : 'left'}`} aria-hidden="true"></span>{' '}
+                {t('cart.continueShopping')}
+              </Link>
             </div>
-            <div className="col-md-6 pl-5">
-              <div className="row justify-content-end">
-                <div className="col-md-7">
-                  <div className="row">
-                    <div className="col-md-12 text-right border-bottom mb-5">
-                      <h3 className="text-black h4 text-uppercase">Cart Totals</h3>
-                    </div>
-                  </div>
-                  <div className="row mb-3">
-                    <div className="col-md-6">
-                      <span className="text-black">Subtotal</span>
-                    </div>
-                    <div className="col-md-6 text-right">
-                      <strong className="text-black">${total.toFixed(2)}</strong>
-                    </div>
-                  </div>
-                  <div className="row mb-5">
-                    <div className="col-md-6">
-                      <span className="text-black">Total</span>
-                    </div>
-                    <div className="col-md-6 text-right">
-                      <strong className="text-black">${total.toFixed(2)}</strong>
-                    </div>
-                  </div>
 
-                  <div className="row">
-                    <div className="col-md-12">
-                      <button className="btn btn-black btn-lg py-3 btn-block" onClick={() => navigate('/checkout')}>Proceed To Checkout</button>
-                    </div>
-                  </div>
+            <div className="col-lg-4 reveal">
+              <div className="cart-summary">
+                <h2 className="section-title mb-4">{t('cart.summaryTitle')}</h2>
+
+                <div className="order-total-row">
+                  <span>{t('cart.subtotal')}</span>
+                  <span>{price(total)}</span>
                 </div>
+                <div className="order-total-row">
+                  <span>{t('cart.delivery')}</span>
+                  <span className="order-delivery-note">{t('cart.deliveryNote')}</span>
+                </div>
+                <div className="order-total-row is-grand">
+                  <span>{t('cart.total')}</span>
+                  <strong>{price(total)}</strong>
+                </div>
+
+                <div className="payment-method">
+                  <span className="payment-method-icon fa-solid fa-money-bill-wave" aria-hidden="true"></span>
+                  <span>
+                    <b>{t('payment.COD')}</b>
+                    <small>{t('cart.payInCash')}</small>
+                  </span>
+                </div>
+
+                <button className="btn btn-primary btn-place-order" onClick={() => navigate('/checkout')}>
+                  {t('cart.checkout')}
+                </button>
               </div>
             </div>
           </div>

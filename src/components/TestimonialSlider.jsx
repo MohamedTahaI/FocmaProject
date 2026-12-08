@@ -76,7 +76,7 @@ function TestimonialSlider({ beforeFooter = false }) {
 
                           <div className="author-info">
                             <div className="author-pic">
-                              <img src="/images/person-1.png" alt={testimonial.name} className="img-fluid" />
+                              <img src="images/person-1.png" alt={testimonial.name} className="img-fluid" />
                             </div>
                             <h3 className="font-weight-bold">{testimonial.name}</h3>
                             <span className="position d-block mb-3">{testimonial.position}</span>

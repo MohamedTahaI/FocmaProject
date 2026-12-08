@@ -1,0 +1,23 @@
+# The site uses hash routing (focma.com/#/shop), so every URL the browser
+# requests is a real file. No rewrite rule is needed — and adding one would be
+# harmful: it would serve index.html for a mistyped path like /shop/product/x,
+# where the page's relative asset paths would then resolve to the wrong folder
+# and render a broken page. Let unknown paths 404 cleanly instead.
+
+# Long-lived caching for the hashed build assets.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 week"
+</IfModule>
+
+# products.json is edited in place to update the catalogue, so it must never be
+# served from cache.
+<IfModule mod_headers.c>
+  <FilesMatch "products\.json$">
+    Header set Cache-Control "no-store, must-revalidate"
+  </FilesMatch>
+</IfModule>

@@ -1,34 +1,35 @@
 import Hero from '../components/Hero'
-
-const products = [
-  { img: 'product-3.png', title: 'Nordic Chair', price: '$50.00' },
-  { img: 'product-1.png', title: 'Nordic Chair', price: '$50.00' },
-  { img: 'product-2.png', title: 'Kruzo Aero Chair', price: '$78.00' },
-  { img: 'product-3.png', title: 'Ergonomic Chair', price: '$43.00' },
-  { img: 'product-3.png', title: 'Nordic Chair', price: '$50.00' },
-  { img: 'product-1.png', title: 'Nordic Chair', price: '$50.00' },
-  { img: 'product-2.png', title: 'Kruzo Aero Chair', price: '$78.00' },
-  { img: 'product-3.png', title: 'Ergonomic Chair', price: '$43.00' },
-]
+import ProductCard from '../components/ProductCard'
+import useScrollReveal from '../hooks/useScrollReveal'
+import { useProducts } from '../context/ProductsContext'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function Shop() {
+  const { products, status, error } = useProducts()
+  const { t } = useLang()
+  useScrollReveal(products.length)
+
   return (
     <>
-      <Hero title="Shop" />
+      <Hero title={t('shop.title')} subtitle={t('shop.subtitle')} />
 
       <div className="untree_co-section product-section before-footer-section">
         <div className="container">
+          {status === 'loading' && <p className="catalogue-note">{t('shop.loading')}</p>}
+          {status === 'error' && (
+            <p className="catalogue-note is-error">{t('shop.loadFailed', { error })}</p>
+          )}
+          {status === 'ready' && products.length === 0 && (
+            <p className="catalogue-note">{t('shop.empty')}</p>
+          )}
           <div className="row">
             {products.map((p, i) => (
-              <div className="col-12 col-md-4 col-lg-3 mb-5" key={i}>
-                <a className="product-item" href="#">
-                  <img src={`/images/${p.img}`} className="img-fluid product-thumbnail" alt={p.title} />
-                  <h3 className="product-title">{p.title}</h3>
-                  <strong className="product-price">{p.price}</strong>
-                  <span className="icon-cross">
-                    <img src="/images/cross.svg" className="img-fluid" alt="" />
-                  </span>
-                </a>
+              <div
+                className="col-6 col-md-4 col-lg-3 mb-4 mb-lg-5 reveal"
+                style={{ transitionDelay: `${(i % 4) * 80}ms` }}
+                key={p.id}
+              >
+                <ProductCard product={p} />
               </div>
             ))}
           </div>

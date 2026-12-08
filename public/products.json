@@ -1,0 +1,188 @@
+{
+  "_readme": [
+    "THIS FILE CONTROLS EVERY PRODUCT ON THE SITE.",
+    "It is read by the site when it loads, so you can edit it directly on the server",
+    "(File Manager -> products.json -> Edit) and just refresh the page. No rebuild needed.",
+    "",
+    "To add a product: copy one whole { ... } block inside \"products\", paste it,",
+    "then change the values. Keep the commas between blocks.",
+    "",
+    "FIELDS:",
+    "  id          Required. Unique, lowercase, dashes only. Becomes the page link (#/shop/product/<id>).",
+    "  name        Required. Product name shown everywhere.",
+    "  subtitle    Optional. Small grey line under the name.",
+    "  price       Required. The price you actually charge, as a NUMBER (no 'EGP', no quotes).",
+    "  oldPrice    Optional. The price before discount. Shows crossed out next to the price.",
+    "              Set to null (or delete the line) when there is no discount.",
+    "  badge       Optional. Small corner label, e.g. 'Best Seller'. Empty string for none.",
+    "  description Optional. Paragraph on the product page.",
+    "  details     Optional. Bullet list on the product page.",
+    "  images      Required. First image is the one shown on Shop/Home cards.",
+    "              The rest become the gallery. Paths start with images/ (no leading slash).",
+    "  featured    Optional. true = show on the Home page highlights.",
+    "  inStock     Optional. false hides the product from the whole site.",
+    "",
+    "IMAGES: upload the photo files into images/products/ using the File Manager,",
+    "then write the path here. The photos live outside this file; only the path goes in."
+  ],
+
+  "currency": "EGP",
+
+  "products": [
+    {
+      "id": "sanctified",
+      "name": "Sanctified",
+      "subtitle": "Signature Paracord Bracelet",
+      "price": 700,
+      "oldPrice": 800,
+      "badge": "Best Seller",
+      "description": "Our most-requested piece. A thick, sculpted double-layer weave with serious presence on the wrist — bold texture that still wears comfortably all day.",
+      "details": [
+        "Double-layer signature weave",
+        "Military-grade 550 paracord",
+        "Hand-tied to your exact wrist size",
+        "Choose your colour combination"
+      ],
+      "images": [
+        "images/products/p1-king-cobra/nobg-1.png",
+        "images/products/p1-king-cobra/nobg-2.png",
+        "images/products/p1-king-cobra/nobg-3.png",
+        "images/products/p1-king-cobra/nobg-4.png"
+      ],
+      "featured": true,
+      "inStock": true
+    },
+    {
+      "id": "paracord-watch-band",
+      "name": "Paracord Watch Band",
+      "subtitle": "Tactical Watch Band",
+      "price": 850,
+      "oldPrice": null,
+      "badge": "",
+      "description": "A woven paracord band with a steel quick-release clasp, built to replace the strap on a full-size sports watch. Survival cord where a rubber strap used to be, and it looks the part.",
+      "details": [
+        "Fits standard 22mm lug widths",
+        "Military-grade 550 paracord",
+        "Steel clasp with bottle-opener tail",
+        "Sized to your exact wrist"
+      ],
+      "images": [
+        "images/products/p2-paracord/nobg-1.png",
+        "images/products/p2-paracord/3.png",
+        "images/products/p2-paracord/2.png"
+      ],
+      "featured": true,
+      "inStock": true
+    },
+    {
+      "id": "zinc-olly",
+      "name": "Zinc Olly",
+      "subtitle": "Wrap Paracord Bracelet",
+      "price": 300,
+      "oldPrice": null,
+      "badge": "",
+      "description": "A slimmer wrap profile built around a solid zinc clasp. Low-key enough for everyday wear, tough enough to forget you are wearing it.",
+      "details": [
+        "Wrap weave with zinc alloy clasp",
+        "Military-grade 550 paracord",
+        "Adjustable, sized to your wrist",
+        "Water and sweat resistant"
+      ],
+      "images": [
+        "images/products/p3-zinc-olly/nobg-1.png",
+        "images/products/p3-zinc-olly/nobg-2.png",
+        "images/products/p3-zinc-olly/nobg-3.png",
+        "images/products/p3-zinc-olly/nobg-4.png",
+        "images/products/p3-zinc-olly/nobg-5.png"
+      ],
+      "featured": true,
+      "inStock": true
+    },
+    {
+      "id": "cobra",
+      "name": "Cobra King",
+      "subtitle": "Paracord Bracelet",
+      "price": 350,
+      "oldPrice": null,
+      "badge": "",
+      "description": "The classic. A clean single Cobra weave with a flat, even profile that sits close to the wrist — the most versatile piece we make, and the best place to start.",
+      "details": [
+        "Single Cobra weave, flat profile",
+        "Military-grade 550 paracord",
+        "Buckle, hook, or adjustable clasp",
+        "Hand-tied to order"
+      ],
+      "images": [
+        "images/products/p4-cobra/nobg-1.png",
+        "images/products/p4-cobra/nobg-2.png"
+      ],
+      "featured": true,
+      "inStock": true
+    },
+    {
+      "id": "cobra-stitch",
+      "name": "Cobra Stitch",
+      "subtitle": "Paracord Bracelet",
+      "price": 400,
+      "oldPrice": null,
+      "badge": "",
+      "description": "A stitched centre line runs the length of the weave, adding a contrast stripe you can spec in any second colour. Structured, sharp, and the easiest way to make a piece your own.",
+      "details": [
+        "Cobra weave with contrast centre stitch",
+        "Pick two colours: base and stitch",
+        "Military-grade 550 paracord",
+        "Hand-tied to your exact wrist size"
+      ],
+      "images": [
+        "images/products/p5-cobra-stitch/nobg-1.png",
+        "images/products/p5-cobra-stitch-nobg.png"
+      ],
+      "featured": true,
+      "inStock": true
+    },
+    {
+      "id": "shark-jaw",
+      "name": "Shark Jaw",
+      "subtitle": "Tactical Paracord Bracelet",
+      "price": 350,
+      "oldPrice": null,
+      "badge": "",
+      "description": "An interlocking weave with a jagged, toothed edge that gives the band its name. Heavier and more aggressive than our everyday styles.",
+      "details": [
+        "Interlocking Shark Jaw bone weave",
+        "Military-grade 550 paracord",
+        "Reinforced edge stitching",
+        "Hand-tied to order"
+      ],
+      "images": [
+        "images/products/p6-shark-jaw/nobg-1.png",
+        "images/products/p6-shark-jaw/nobg-2.png"
+      ],
+      "featured": false,
+      "inStock": true
+    },
+    {
+      "id": "fishtail",
+      "name": "Fishtail",
+      "subtitle": "Paracord Bracelet",
+      "price": 350,
+      "oldPrice": null,
+      "badge": "",
+      "description": "A tight, narrow braid with a woven herringbone face. The slimmest band in the range — sits flat under a watch and layers well with anything else on the wrist.",
+      "details": [
+        "Narrow fishtail braid",
+        "Military-grade 550 paracord",
+        "Layers cleanly under a watch",
+        "Sized to your exact wrist"
+      ],
+      "images": [
+        "images/products/p7-fishtail/nobg-1.png",
+        "images/products/p7-fishtail/nobg-2.png",
+        "images/products/p7-fishtail/nobg-3.png",
+        "images/products/p7-fishtail/nobg-4.png"
+      ],
+      "featured": false,
+      "inStock": true
+    }
+  ]
+}

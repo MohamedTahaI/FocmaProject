@@ -1,0 +1,23 @@
+{
+  "name": "focma-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FOCMA admin/API backend",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "migrate": "node --env-file=.env src/db/migrate.js",
+    "seed:admin": "node --env-file=.env src/db/seedAdmin.js",
+    "import:products": "node --env-file=.env src/db/importProducts.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "zod": "^3.24.1"
+  }
+}

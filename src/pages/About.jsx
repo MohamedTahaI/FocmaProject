@@ -1,85 +1,110 @@
+import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
-import TestimonialSlider from '../components/TestimonialSlider'
+import useScrollReveal from '../hooks/useScrollReveal'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
-const features = [
-  { icon: 'truck.svg', title: 'Fast & Free Shipping', text: 'Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.' },
-  { icon: 'bag.svg', title: 'Easy to Shop', text: 'Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.' },
-  { icon: 'support.svg', title: '24/7 Support', text: 'Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.' },
-  { icon: 'return.svg', title: 'Hassle Free Returns', text: 'Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate.' },
-]
+const CEO_IMAGE = 'images/personalPhoto.png'
 
-const team = [
-  { img: 'person_1.jpg', first: 'Lawson', last: 'Arnold' },
-  { img: 'person_2.jpg', first: 'Jeremy', last: 'Walker' },
-  { img: 'person_3.jpg', first: 'Patrik', last: 'White' },
-  { img: 'person_4.jpg', first: 'Kathryn', last: 'Ryan' },
-]
+// Copy lives in the locale files; only the icon is fixed here.
+const pillars = ['handmade', 'custom', 'materials', 'delivery']
 
 function About() {
+  const { t } = useLang()
+  useScrollReveal()
+
+  const icons = { handmade: 'bag.svg', custom: 'support.svg', materials: 'return.svg', delivery: 'truck.svg' }
+
   return (
     <>
-      <Hero
-        title="About Us"
-        subtitle="Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique."
-        showButtons
-        showImage
-      />
+      <Hero title={t('about.title')} subtitle={t('about.subtitle')} />
 
-      <div className="why-choose-section">
+      {/* SECTION 1 — the company */}
+      <div className="about-intro-section">
         <div className="container">
           <div className="row justify-content-between align-items-center">
-            <div className="col-lg-6">
-              <h2 className="section-title">Why Choose Us</h2>
-              <p>Donec vitae odio quis nisl dapibus malesuada. Nullam ac aliquet velit. Aliquam vulputate velit imperdiet dolor tempor tristique.</p>
-
-              <div className="row my-5">
-                {features.map((f) => (
-                  <div className="col-6 col-md-6" key={f.title}>
-                    <div className="feature">
-                      <div className="icon">
-                        <img src={`/images/${f.icon}`} alt="Image" className="imf-fluid" />
-                      </div>
-                      <h3>{f.title}</h3>
-                      <p>{f.text}</p>
-                    </div>
-                  </div>
-                ))}
+            <div className="col-lg-6 mb-5 mb-lg-0 reveal">
+              <span className="section-eyebrow">{t('about.whoEyebrow')}</span>
+              <h2 className="section-title mb-4">{t('about.whoTitle')}</h2>
+              <p>{t('about.whoText1')}</p>
+              <p>{t('about.whoText2')}</p>
+            </div>
+            <div className="col-lg-5 reveal">
+              <div className="img-wrap about-img-wrap">
+                <img src="images/products/home-workshop-1.png" alt="Hand-tied FOCMA paracord bracelets on the workbench" className="img-fluid" />
               </div>
             </div>
+          </div>
 
-            <div className="col-lg-5">
-              <div className="img-wrap">
-                <img src="/images/why-choose-us-img.jpg" alt="Image" className="img-fluid" />
+          <div className="row g-4 mt-5">
+            <div className="col-md-6 reveal">
+              <div className="about-card">
+                <h3>{t('about.visionTitle')}</h3>
+                <p>{t('about.visionText')}</p>
+              </div>
+            </div>
+            <div className="col-md-6 reveal">
+              <div className="about-card">
+                <h3>{t('about.approachTitle')}</h3>
+                <p>{t('about.approachText')}</p>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="untree_co-section">
+      <div className="why-choose-section pt-0">
         <div className="container">
-          <div className="row mb-5">
-            <div className="col-lg-5 mx-auto text-center">
-              <h2 className="section-title">Our Team</h2>
+          <div className="row mb-4">
+            <div className="col-lg-6 reveal">
+              <span className="section-eyebrow">{t('about.whyEyebrow')}</span>
+              <h2 className="section-title">{t('about.whyTitle')}</h2>
             </div>
           </div>
 
           <div className="row">
-            {team.map((member) => (
-              <div className="col-12 col-md-6 col-lg-3 mb-5 mb-md-0" key={member.first}>
-                <img src={`/images/${member.img}`} className="img-fluid mb-5" alt={`${member.first} ${member.last}`} />
-                <h3><a href="#"><span>{member.first}</span> {member.last}</a></h3>
-                <span className="d-block position mb-4">CEO, Founder, Atty.</span>
-                <p>Separated they live in.
-                  Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean.</p>
-                <p className="mb-0"><a href="#" className="more dark">Learn More <span className="icon-arrow_forward"></span></a></p>
+            {pillars.map((key, i) => (
+              <div className="col-6 col-lg-3 mb-4 reveal" style={{ transitionDelay: `${i * 80}ms` }} key={key}>
+                <div className="feature">
+                  <div className="icon">
+                    <img src={`images/${icons[key]}`} alt="" className="imf-fluid" />
+                  </div>
+                  <h3>{t(`about.pillars.${key}Title`)}</h3>
+                  <p>{t(`about.pillars.${key}Text`)}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      <TestimonialSlider beforeFooter />
+      {/* SECTION 2 — the CEO */}
+      <div className="ceo-section before-footer-section">
+        <div className="container">
+          <div className="row align-items-center justify-content-between">
+            <div className="col-lg-5 mb-5 mb-lg-0 reveal">
+              <div className="ceo-img-wrap">
+                <img src={CEO_IMAGE} alt={t('about.ceoName')} className="img-fluid" />
+              </div>
+            </div>
+
+            <div className="col-lg-6 reveal">
+              <span className="section-eyebrow">{t('about.leadershipEyebrow')}</span>
+              <h2 className="section-title mb-2">{t('about.ceoName')}</h2>
+              <p className="ceo-role">{t('about.ceoRole')}</p>
+
+              <p>{t('about.ceoText')}</p>
+
+              <blockquote className="ceo-quote">
+                <p>&ldquo;{t('about.ceoQuote')}&rdquo;</p>
+              </blockquote>
+
+              <p className="mb-0">
+                <Link to="/contact" className="btn btn-primary">{t('about.getInTouch')}</Link>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
     </>
   )
 }

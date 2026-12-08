@@ -1,24 +1,37 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import Hero from '../components/Hero'
+import { useLang } from '../i18n/LanguageContext.jsx'
 
 function ThankYou() {
+  const { t } = useLang()
+  // Checkout passes the code through router state when the API accepted the order.
+  const code = useLocation().state?.code
+
   return (
     <>
-      <Hero title="Cart" />
+      <Hero title={t('thankYou.heroTitle')} subtitle={t('thankYou.heroSubtitle')} />
 
-      <div className="untree_co-section">
+      <div className="untree_co-section before-footer-section">
         <div className="container">
           <div className="row">
-            <div className="col-md-12 text-center pt-5">
-              <span className="display-3 thankyou-icon text-primary">
-                <svg width="1em" height="1em" viewBox="0 0 16 16" className="bi bi-cart-check mb-5" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                  <path fillRule="evenodd" d="M11.354 5.646a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L8 8.293l2.646-2.647a.5.5 0 0 1 .708 0z" />
-                  <path fillRule="evenodd" d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />
-                </svg>
+            <div className="col-lg-7 mx-auto text-center">
+              <span className="thankyou-icon" aria-hidden="true">
+                <span className="fa-solid fa-check"></span>
               </span>
-              <h2 className="display-3 text-black">Thank you!</h2>
-              <p className="lead mb-5">You order was successfuly completed.</p>
-              <p><Link to="/shop" className="btn btn-sm btn-outline-black">Back to shop</Link></p>
+              <h2 className="section-title mb-3">{t('thankYou.title')}</h2>
+              <p className="mb-4">{t('thankYou.text', { method: t('payment.COD') })}</p>
+
+              {code && (
+                <p className="thankyou-code mb-4">
+                  <span className="d-block">{t('thankYou.orderCode')}</span>
+                  {/* An order code is an identifier: always left to right. */}
+                  <code dir="ltr">{code}</code>
+                </p>
+              )}
+
+              <p className="mb-0">
+                <Link to="/shop" className="btn btn-primary">{t('thankYou.backToShop')}</Link>
+              </p>
             </div>
           </div>
         </div>

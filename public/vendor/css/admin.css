@@ -1,0 +1,1069 @@
+/* ==========================================================================
+   FOCMA administration UI.
+   Every selector is namespaced under .admin-* and this file is only loaded on
+   the dashboard, so none of it can reach the public storefront.
+   ========================================================================== */
+.admin-shell,
+.admin-auth {
+  --a-bg: #f4f6f6;
+  --a-surface: #ffffff;
+  --a-line: #e3e8e7;
+  --a-ink: #23272a;
+  --a-muted: #6d7679;
+  --a-gold: #b8701f;
+  --a-gold-soft: #fdf7ee;
+  --a-danger: #c2352a;
+  --a-sidebar: #17191a;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--a-ink);
+}
+
+/* ------------------------------------------------------------- login view -- */
+.admin-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(160deg, #1b1d1e 0%, #2a2320 55%, #3a2a16 100%);
+}
+.admin-auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 32px 28px;
+  border-radius: 18px;
+  background: var(--a-surface);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+}
+.admin-auth-card-plain { text-align: center; }
+.admin-auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.admin-auth-brand img { width: 34px; height: 34px; object-fit: contain; }
+.admin-auth-brand span {
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--a-gold);
+  font-size: 17px;
+}
+.admin-auth h1 { font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+.admin-auth-lead { font-size: 14px; line-height: 1.55; color: var(--a-muted); margin: 0 0 22px; }
+
+.admin-otp-input {
+  letter-spacing: 0.5em;
+  text-align: center;
+  font-size: 20px !important;
+  font-weight: 700;
+}
+.admin-link-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: none;
+  background: none;
+  color: var(--a-muted);
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------- shell -- */
+.admin-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--a-bg);
+}
+.admin-sidebar {
+  width: 244px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--a-sidebar);
+  color: #fff;
+  padding: 20px 14px;
+}
+.admin-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 4px 8px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 16px;
+}
+.admin-sidebar-brand img { width: 36px; height: 36px; object-fit: contain; }
+.admin-sidebar-brand strong {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.26em;
+  color: var(--a-gold);
+  font-size: 16px;
+}
+.admin-sidebar-brand small { color: rgba(255, 255, 255, 0.45); font-size: 11px; letter-spacing: 0.08em; }
+
+.admin-nav { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+.admin-nav-item .fa-solid { width: 16px; font-size: 13px; }
+.admin-nav-item:hover { background: rgba(255, 255, 255, 0.07); color: #fff; }
+.admin-nav-item.is-active { background: var(--a-gold); color: #fff; }
+
+.admin-sidebar-foot { border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 14px; }
+.admin-who { padding: 0 6px 12px; }
+.admin-who-name { display: block; font-size: 13px; font-weight: 600; }
+.admin-who-email { display: block; font-size: 11.5px; color: rgba(255, 255, 255, 0.45); word-break: break-all; }
+
+.admin-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 22px;
+  background: var(--a-surface);
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-topbar h1 { flex: 1 1 auto; font-size: 19px; font-weight: 700; margin: 0; }
+.admin-topbar-link { font-size: 13px; color: var(--a-muted); text-decoration: none; }
+.admin-topbar-link:hover { color: var(--a-gold); }
+.admin-burger {
+  display: none;
+  width: 38px; height: 38px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: none;
+  cursor: pointer;
+}
+.admin-content { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.admin-scrim { display: none; }
+
+/* ------------------------------------------------------------------ bits -- */
+.admin-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-line);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+.admin-card h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px; }
+.admin-card h3 { font-size: 15px; font-weight: 700; margin: 0 0 10px; }
+
+.admin-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.admin-tile {
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--a-surface);
+  border: 1px solid var(--a-line);
+}
+.admin-tile-label { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--a-muted); }
+.admin-tile-value { display: block; margin: 6px 0 2px; font-size: 25px; font-weight: 700; line-height: 1.1; }
+.admin-tile-sub { display: block; font-size: 12px; color: var(--a-muted); }
+
+.admin-pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; }
+.admin-pipeline-step {
+  padding: 12px;
+  border-radius: 11px;
+  background: var(--a-bg);
+  text-align: center;
+}
+.admin-pipeline-step strong { display: block; margin-top: 6px; font-size: 19px; }
+
+.admin-status {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #eceff0;
+  color: #4a5155;
+}
+/* Audit labels are full sentences, so they must not be title-cased the way the
+   one-word order statuses are. */
+.admin-status.is-sentence   { text-transform: none; }
+.admin-status.is-pending    { background: #fff4e0; color: #96570d; }
+.admin-status.is-confirmed  { background: #e6f2ec; color: #1d6b47; }
+.admin-status.is-processing { background: #e7effb; color: #23548f; }
+.admin-status.is-shipped    { background: #eae7fb; color: #45379b; }
+.admin-status.is-completed  { background: #e2f4e6; color: #1b6b2c; }
+.admin-status.is-cancelled  { background: #fdeceb; color: #a52a20; }
+
+.admin-note    { font-size: 13.5px; color: var(--a-muted); margin: 0 0 12px; line-height: 1.6; }
+.admin-muted   { color: var(--a-muted); font-size: 12.5px; }
+.admin-block   { display: block; }
+.admin-nowrap  { white-space: nowrap; }
+.admin-error   { margin: 0 0 14px; padding: 11px 14px; border-radius: 10px; background: #fdeceb; border: 1px solid #f4c9c5; color: #9d2b1c; font-size: 13.5px; }
+.admin-success { margin: 0 0 14px; padding: 11px 14px; border-radius: 10px; background: #e8f5ea; border: 1px solid #c3e3ca; color: #1d6b30; font-size: 13.5px; }
+
+.admin-facts { margin: 0; padding-left: 18px; }
+.admin-facts li { font-size: 13.5px; line-height: 1.65; color: var(--a-muted); margin-bottom: 7px; }
+.admin-facts strong { color: var(--a-ink); }
+
+/* ----------------------------------------------------------------- forms -- */
+.admin-field { display: flex; flex-direction: column; margin-bottom: 14px; min-width: 0; }
+.admin-field label { font-size: 12.5px; font-weight: 600; margin-bottom: 6px; }
+.admin-field label em { font-weight: 400; color: var(--a-muted); font-style: normal; }
+.admin-field input,
+.admin-field textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 14px;
+  color: var(--a-ink);
+}
+.admin-field textarea { resize: vertical; line-height: 1.5; }
+.admin-field input:focus,
+.admin-field textarea:focus {
+  outline: none;
+  border-color: var(--a-gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(184, 112, 31, 0.13);
+}
+.admin-field input:disabled { background: #f1f3f3; color: var(--a-muted); }
+.admin-field-error { margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--a-danger); }
+.admin-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.admin-checks { display: flex; flex-wrap: wrap; gap: 16px; margin: 4px 0 16px; }
+.admin-checks label { display: flex; align-items: center; gap: 7px; font-size: 13.5px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 17px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: var(--a-surface);
+  color: var(--a-ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.admin-btn:hover { border-color: #c9d1d0; background: #f7f9f9; }
+.admin-btn:disabled { opacity: .55; cursor: not-allowed; }
+.admin-btn-primary { background: var(--a-gold); border-color: var(--a-gold); color: #fff; }
+.admin-btn-primary:hover { background: #a3611a; border-color: #a3611a; color: #fff; }
+.admin-btn-danger { color: var(--a-danger); border-color: #f0cdc9; background: #fef7f6; }
+.admin-btn-danger:hover { background: var(--a-danger); border-color: var(--a-danger); color: #fff; }
+.admin-btn-ghost { background: none; }
+.admin-btn-sm { padding: 6px 11px; font-size: 12.5px; }
+.admin-btn-block { width: 100%; }
+
+.admin-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: flex-end; }
+.admin-filters .admin-field { flex: 0 1 150px; }
+.admin-field-grow { flex: 1 1 220px !important; }
+.admin-field-sm { flex: 0 1 110px !important; }
+.admin-filters .admin-btn { margin-bottom: 14px; }
+
+/* ---------------------------------------------------------------- tables -- */
+.admin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+.admin-table th {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--a-line);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--a-muted);
+  white-space: nowrap;
+}
+.admin-table td { padding: 11px 10px; border-bottom: 1px solid #f0f3f3; vertical-align: middle; }
+.admin-table code { font-size: 12.5px; background: #f2f4f4; padding: 2px 6px; border-radius: 5px; }
+.admin-table-plain { min-width: 0; }
+.admin-table-plain td { border-bottom: 1px solid #f4f6f6; }
+.admin-thumb-cell { width: 54px; }
+.admin-thumb { width: 42px; height: 42px; object-fit: contain; background: #f7f9f8; border-radius: 8px; padding: 3px; }
+.admin-row-actions { text-align: right; white-space: nowrap; }
+.admin-row-actions .admin-btn + .admin-btn { margin-left: 6px; }
+.admin-status-select { min-width: 132px; }
+.admin-status-select .admin-select-field { padding: 6px 9px; font-size: 12.5px; border-radius: 7px; background: #fff; }
+.is-deleted-row { opacity: .55; }
+.admin-detail-row td { background: #fafbfb; }
+.admin-order-detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; padding: 6px 2px; }
+.admin-order-detail h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--a-muted); }
+.admin-order-detail p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; }
+.admin-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; flex-wrap: wrap; }
+
+/* ---------------------------------------------------------------- modals -- */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 22, 23, 0.55);
+}
+.admin-modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  border-radius: 15px;
+  background: var(--a-surface);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.3);
+}
+.admin-modal p { font-size: 13.5px; line-height: 1.6; color: var(--a-muted); margin: 0 0 18px; }
+
+/* ------------------------------------------------------------ responsive -- */
+@media (max-width: 900px) {
+  .admin-burger { display: inline-flex; align-items: center; justify-content: center; }
+  .admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1100;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+  .admin-sidebar.is-open { transform: none; }
+  .admin-scrim { display: block; position: fixed; inset: 0; z-index: 1050; background: rgba(0, 0, 0, 0.45); }
+  .admin-content { padding: 14px; gap: 14px; }
+  .admin-topbar { padding: 12px 14px; }
+  .admin-topbar h1 { font-size: 17px; }
+  .admin-topbar-link { display: none; }
+  .admin-card { padding: 15px; }
+  .admin-tile-value { font-size: 22px; }
+  .admin-filters .admin-field,
+  .admin-field-grow,
+  .admin-field-sm { flex: 1 1 100% !important; }
+  .admin-row-actions { text-align: left; }
+}
+
+/* ==========================================================================
+   Dashboard corrections
+   ========================================================================== */
+
+/* (6) The storefront reserves 88px at the top of <body> for its fixed header.
+   The dashboard has no such header, so that reserved band showed as an empty
+   strip above the shell. This file only loads on the admin route, so resetting
+   it here cannot affect the public pages. */
+body.is-admin {
+  padding-top: 0 !important;
+}
+
+/* (1) The sidebar stays put instead of scrolling away with the page. Its own
+   nav scrolls internally when the list is taller than the viewport, so the
+   account block and Log out are always reachable at the bottom left. */
+/* position:fixed rather than sticky: the storefront stylesheet sets
+   html/body { overflow-x: hidden }, which turns an ancestor into a scroll
+   container and silently breaks sticky. Fixed is immune to that, and the main
+   column is offset by the sidebar's width to compensate. */
+.admin-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 244px;
+  height: 100vh;
+  overflow: hidden;
+  z-index: 1100;
+}
+.admin-main {
+  margin-left: 244px;
+}
+.admin-sidebar .admin-nav {
+  overflow-y: auto;
+  min-height: 0;          /* lets the flex child actually shrink and scroll */
+  scrollbar-width: thin;
+}
+.admin-sidebar .admin-sidebar-foot {
+  flex-shrink: 0;
+  margin-top: auto;
+}
+/* The ghost button inherits dark ink for use on white cards; inside the dark
+   sidebar it has to be light or the label is unreadable. */
+.admin-sidebar .admin-btn {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.88);
+}
+.admin-sidebar .admin-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* (2) In a grid row, a label that wraps to two lines used to push its own
+   control down. Controls now sit at the bottom of each cell, so every input in
+   a row lines up regardless of how long its label is. */
+.admin-grid-2 > .admin-field,
+.admin-filters > .admin-field {
+  justify-content: flex-end;
+}
+.admin-grid-2 > .admin-field > input,
+.admin-grid-2 > .admin-field > .admin-select,
+.admin-grid-2 > .admin-field > textarea,
+.admin-filters > .admin-field > input,
+.admin-filters > .admin-field > .admin-select,
+.admin-filters > .admin-field > .admin-datepicker {
+  margin-top: auto;
+}
+.admin-field label { line-height: 1.35; }
+
+
+/* (4) Custom date picker. */
+.admin-datepicker { position: relative; }
+.admin-datepicker-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 14px;
+  color: var(--a-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.admin-datepicker-field:hover { border-color: #c9d1d0; }
+.admin-datepicker-field.is-open,
+.admin-datepicker-field:focus-visible {
+  outline: none;
+  border-color: var(--a-gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(184, 112, 31, 0.13);
+}
+.admin-datepicker-field .is-placeholder { color: #9aa2a4; }
+.admin-datepicker-field .fa-solid { color: var(--a-muted); font-size: 13px; flex-shrink: 0; }
+
+.admin-datepicker-panel {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 268px;
+  padding: 12px;
+  border-radius: 13px;
+  background: #fff;
+  border: 1px solid var(--a-line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+/* Flip to the right edge when the field sits near the viewport's right side. */
+.admin-filters > .admin-field:nth-last-child(-n+3) .admin-datepicker-panel { left: auto; right: 0; }
+
+.admin-datepicker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.admin-datepicker-head strong { font-size: 13.5px; font-weight: 700; }
+.admin-datepicker-head button {
+  width: 30px; height: 30px;
+  border: 1px solid var(--a-line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--a-ink);
+  font-size: 11px;
+  cursor: pointer;
+}
+.admin-datepicker-head button:hover { background: var(--a-gold); border-color: var(--a-gold); color: #fff; }
+
+.admin-datepicker-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.admin-datepicker-dow {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--a-muted);
+  padding-bottom: 4px;
+}
+.admin-datepicker-day {
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--a-ink);
+  cursor: pointer;
+}
+.admin-datepicker-day:hover { background: var(--a-gold-soft); color: var(--a-gold); }
+.admin-datepicker-day.is-today { box-shadow: inset 0 0 0 1px var(--a-line); font-weight: 700; }
+.admin-datepicker-day.is-selected {
+  background: var(--a-gold);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: none;
+}
+.admin-datepicker-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--a-line);
+}
+.admin-datepicker-foot button {
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--a-muted);
+  cursor: pointer;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+.admin-datepicker-foot button:hover { color: var(--a-gold); background: var(--a-gold-soft); }
+
+@media (max-width: 900px) {
+  /* Off-canvas below 900px, so the main column reclaims the full width. */
+  .admin-main { margin-left: 0; }
+  .admin-sidebar { height: 100%; }
+  /* Full-width panel, anchored to the field, comfortable tap targets. */
+  .admin-datepicker-panel {
+    width: min(300px, calc(100vw - 40px));
+    left: 0;
+    right: auto;
+  }
+  .admin-filters > .admin-field:nth-last-child(-n+3) .admin-datepicker-panel { left: 0; right: auto; }
+  .admin-datepicker-day { height: 38px; font-size: 14px; }
+  .admin-datepicker-head button { width: 34px; height: 34px; }
+}
+
+/* Thumbnail strip under the home-slider image list, so a wrong path is obvious
+   before saving. */
+.admin-hero-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.admin-hero-preview figure {
+  margin: 0;
+  width: 104px;
+}
+.admin-hero-preview img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid var(--a-line);
+  background: var(--a-bg);
+  display: block;
+}
+.admin-hero-preview img.is-broken {
+  border-color: #f0c3bf;
+  background: #fdeceb repeat center/16px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M2 2l12 12M14 2L2 14' stroke='%23c2352a' stroke-width='2'/%3E%3C/svg%3E");
+}
+.admin-hero-preview figcaption {
+  padding-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--a-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Custom dropdown (Select.jsx)
+   A native <select>'s option list is OS-drawn and unstyleable, so the list is
+   rendered in the DOM and styled to match everything else.
+   ========================================================================== */
+.admin-select { position: relative; }
+.admin-select-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 14px;
+  color: var(--a-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.admin-select-field:hover { border-color: #c9d1d0; }
+.admin-select-field.is-open,
+.admin-select-field:focus-visible {
+  outline: none;
+  border-color: var(--a-gold);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(184, 112, 31, 0.13);
+}
+.admin-select-field .is-placeholder { color: #9aa2a4; }
+.admin-select-caret {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--a-muted);
+  transition: transform .2s ease;
+}
+.admin-select-field.is-open .admin-select-caret { transform: rotate(180deg); }
+.admin-select.is-disabled .admin-select-field {
+  background: #f1f3f3;
+  color: var(--a-muted);
+  cursor: not-allowed;
+}
+
+.admin-select-list {
+  /* Portalled to <body>, so positioned in viewport coordinates by the
+     component. Above the modal backdrop (1200) so it works inside dialogs. */
+  position: fixed;
+  z-index: 1300;
+  overflow-y: auto;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid var(--a-line);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.15);
+}
+.admin-select-list li { margin: 0; }
+.admin-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--a-ink);
+  text-align: left;
+  cursor: pointer;
+}
+.admin-select-option.is-active { background: var(--a-gold-soft); color: var(--a-gold); }
+.admin-select-option.is-selected { font-weight: 700; }
+.admin-select-option .fa-check { font-size: 10px; color: var(--a-gold); }
+
+@media (max-width: 900px) {
+  /* Comfortable rows for a thumb, and never taller than the viewport. */
+  .admin-select-option { padding: 12px 12px; font-size: 14.5px; }
+}
+
+/* ==========================================================================
+   Phone layout
+   The dashboard is used mostly from a phone. Tables needing 620px forced a
+   sideways scroll that hid the price, the status control and the buttons, so
+   below 900px the lists become cards and every control is thumb-sized.
+   ========================================================================== */
+
+/* --- collapsible filter panel --- */
+.admin-filter-toggle {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid var(--a-line);
+  border-radius: 10px;
+  background: #fbfcfc;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--a-ink);
+  cursor: pointer;
+}
+.admin-filter-count {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 7px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--a-gold);
+  color: #fff;
+  font-size: 11.5px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* --- order cards --- */
+.admin-order-cards,
+.admin-product-cards { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.admin-order-card {
+  display: grid;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid var(--a-line);
+  border-radius: 13px;
+  background: #fff;
+}
+.admin-order-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.admin-order-card-top code { font-size: 12px; word-break: break-all; }
+.admin-order-card-total { text-align: right; flex-shrink: 0; }
+.admin-order-card-total strong { font-size: 16px; }
+.admin-order-card-who { display: flex; flex-direction: column; gap: 5px; }
+.admin-order-card-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  min-height: 34px;
+  color: var(--a-gold);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.admin-order-card-status { display: flex; align-items: center; gap: 10px; }
+.admin-order-card-status label { font-size: 12.5px; font-weight: 600; flex-shrink: 0; }
+.admin-order-card-status .admin-select { flex: 1; min-width: 0; }
+.admin-order-card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.admin-order-card-actions .admin-btn { width: 100%; min-height: 44px; }
+.admin-order-card .admin-order-detail {
+  grid-template-columns: 1fr;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--a-line);
+}
+
+/* order items, as rows instead of a nested table */
+.admin-item-lines { margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.admin-item-lines li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-item-lines-total { border-bottom: none !important; padding-top: 9px !important; }
+
+/* --- product cards --- */
+.admin-product-card {
+  /* Two columns: the image on the left runs the whole height of the text
+     block beside it, and the badges sit in the top right of that block. */
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid var(--a-line);
+  border-radius: 13px;
+  background: #fff;
+}
+.admin-product-card .admin-thumb {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 100%;
+  height: 100%;
+  min-height: 86px;
+  align-self: stretch;
+  /* contain, not cover: these are product photos on a light ground and
+     cropping cut the bracelet in half. */
+  object-fit: contain;
+  padding: 6px;
+}
+.admin-product-card-flags {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.admin-product-card-body { grid-column: 2; grid-row: 2; min-width: 0; }
+.admin-product-card-body code { word-break: break-all; }
+.admin-product-card-price { margin: 7px 0 0; font-size: 14px; font-weight: 600; }
+.admin-product-card-actions {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 9px;
+}
+.admin-product-card-actions .admin-btn { width: 100%; min-height: 44px; }
+
+/* --- move a product up or down in the shop --- */
+.admin-reorder {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--a-line);
+  border-radius: 9px;
+  background: #fbfcfc;
+}
+.admin-reorder-pos {
+  min-width: 18px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--a-muted);
+  text-align: center;
+}
+.admin-btn-icon {
+  width: 30px;
+  min-width: 30px;
+  padding: 0;
+  border-radius: 7px;
+  font-size: 11.5px;
+}
+.admin-btn-icon:disabled { opacity: .35; }
+
+@media (max-width: 899.98px) {
+  .admin-filter-toggle { display: flex; }
+  .admin-filters { margin-top: 12px; }
+  .admin-filters.is-collapsed { display: none; }
+  /* One control per row: the existing block already widens the fields; the
+     Reset button needs the same treatment so it is not a stray narrow chip. */
+  .admin-filters > .admin-btn { width: 100%; min-height: 44px; margin-bottom: 0; }
+
+  /* Every tappable control gets a 44px target. */
+  .admin-field input,
+  .admin-field textarea,
+  .admin-select-field,
+  .admin-datepicker-input,
+  .admin-btn { min-height: 44px; }
+  .admin-btn-sm { min-height: 40px; }
+
+  /* Stack the two-column form. */
+  .admin-grid-2 { grid-template-columns: 1fr; }
+
+  .admin-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .admin-bar .admin-btn { width: 100%; }
+  .admin-checks { flex-direction: column; gap: 10px; }
+  .admin-checks label { min-height: 40px; }
+
+  .admin-pager { gap: 9px; }
+  .admin-pager .admin-btn { min-height: 42px; }
+
+  /* The row status wrapper is desktop-only sizing. */
+  .admin-status-select { min-width: 0; }
+  .admin-order-card-status .admin-select-field { padding: 10px 12px; font-size: 14px; }
+
+  .admin-card { padding: 14px; border-radius: 13px; }
+  .admin-modal { width: 100%; max-height: 88vh; overflow-y: auto; }
+  .admin-modal .admin-actions { flex-direction: column; }
+  .admin-modal .admin-actions .admin-btn { width: 100%; min-height: 44px; }
+  .admin-actions { flex-wrap: wrap; }
+}
+
+@media (max-width: 899.98px) {
+  /* The move buttons get the same 44px target as everything else, just not
+     the full width. */
+  .admin-product-card-actions .admin-reorder .admin-btn { width: 44px; min-width: 44px; min-height: 44px; }
+  .admin-reorder { align-self: center; }
+}
+
+@media (max-width: 345px) {
+  /* Only at the very narrowest do the arrows and two labelled buttons stop
+     fitting on one row. */
+  .admin-product-card-actions { grid-template-columns: 1fr 1fr; }
+  .admin-product-card-actions .admin-reorder { grid-column: 1 / -1; justify-content: center; }
+}
+
+@media (max-width: 360px) {
+  /* At 320px two buttons side by side leave ~120px each, which truncates
+     "Hide details" and "Archive". */
+  .admin-order-card-actions { grid-template-columns: 1fr; }
+  .admin-order-card-status { flex-direction: column; align-items: stretch; gap: 6px; }
+  .admin-product-card { grid-template-columns: 52px 1fr; }
+  .admin-product-card .admin-thumb { width: 52px; height: 52px; }
+}
+
+/* Read-only lists that replace the Overview and Security tables on a phone. */
+.admin-recent-list,
+.admin-log-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.admin-recent-list li,
+.admin-log-list li {
+  padding: 11px 12px;
+  border: 1px solid var(--a-line);
+  border-radius: 11px;
+  background: #fff;
+  font-size: 13px;
+}
+.admin-recent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.admin-recent-head code { font-size: 11.5px; word-break: break-all; }
+.admin-recent-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 7px 0 5px; }
+.admin-log-list li > * { margin-top: 5px; }
+.admin-log-list li > *:first-child { margin-top: 0; }
+/* Detail payloads are JSON and can be long; wrap instead of widening the page. */
+.admin-log-detail { font-size: 11.5px; word-break: break-word; overflow-wrap: anywhere; }
+
+/* ==========================================================================
+   Arabic / RTL — dashboard
+   ==========================================================================
+   Scoped to [dir="rtl"], which LanguageProvider sets on <html>. In English not
+   one of these rules matches, so the existing dashboard is untouched.
+
+   The dashboard's own layout uses physical sides (a fixed sidebar plus a left
+   margin on the main column), so RTL is a matter of mirroring those.
+   ========================================================================== */
+
+[dir="rtl"] .admin-shell,
+[dir="rtl"] .admin-auth,
+[dir="rtl"] .admin-btn,
+[dir="rtl"] .admin-field input,
+[dir="rtl"] .admin-field textarea,
+[dir="rtl"] .admin-select-field {
+  font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
+}
+[dir="rtl"] .admin-shell h1,
+[dir="rtl"] .admin-shell h2,
+[dir="rtl"] .admin-shell h3,
+[dir="rtl"] .admin-auth h1 {
+  font-family: "IBM Plex Sans Arabic", "Inter", sans-serif;
+  letter-spacing: 0;
+}
+/* Arabic has no capitals; the uppercase transform only spoils the shaping. */
+[dir="rtl"] .admin-tile-label,
+[dir="rtl"] .admin-table th,
+[dir="rtl"] .admin-order-detail h4,
+[dir="rtl"] .admin-status {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* --- the sidebar moves to the right, and main follows --- */
+[dir="rtl"] .admin-sidebar {
+  inset: 0 0 0 auto;
+  border-right: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+[dir="rtl"] .admin-main { margin-left: 0; margin-right: 244px; }
+
+@media (max-width: 900px) {
+  /* Off-canvas drawer: slides in from the right in Arabic. */
+  [dir="rtl"] .admin-sidebar {
+    inset: 0 0 0 auto;
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .admin-sidebar.is-open { transform: none; }
+  [dir="rtl"] .admin-main { margin-right: 0; }
+}
+
+/* --- icons that carry direction --- */
+/* Font Awesome 6.0.0-beta3 has no mirrored variant of these, so the glyph is
+   flipped instead. Only genuinely directional icons are listed: a gauge, a box
+   or a shield must never be mirrored. */
+[dir="rtl"] .admin-mirror-rtl,
+[dir="rtl"] .admin-topbar-link .fa-arrow-up-right-from-square {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+/* Up and down are the same in both directions — never flip the reorder arrows. */
+
+/* --- nav items and buttons with a leading icon --- */
+[dir="rtl"] .admin-nav-item { text-align: right; }
+[dir="rtl"] .admin-nav-item > span:first-child { margin-right: 0; margin-left: 10px; }
+
+/* --- tables --- */
+[dir="rtl"] .admin-table th,
+[dir="rtl"] .admin-table td { text-align: right; }
+[dir="rtl"] .admin-row-actions { text-align: left; }
+[dir="rtl"] .admin-row-actions .admin-btn + .admin-btn { margin-left: 0; margin-right: 6px; }
+
+/* --- filters and forms --- */
+[dir="rtl"] .admin-field label,
+[dir="rtl"] .admin-field input,
+[dir="rtl"] .admin-field textarea { text-align: right; }
+/* …except a field that holds an identifier, which keeps its own direction. */
+[dir="rtl"] .admin-field input[dir="ltr"],
+[dir="rtl"] .admin-field textarea[dir="ltr"] { text-align: left; }
+[dir="rtl"] .admin-filter-count { margin-left: 0; margin-right: 7px; }
+
+/* --- the custom dropdown --- */
+[dir="rtl"] .admin-select-field { text-align: right; }
+[dir="rtl"] .admin-select-option { text-align: right; }
+
+/* --- date picker --- */
+[dir="rtl"] .admin-datepicker-field { text-align: right; }
+[dir="rtl"] .admin-datepicker-panel { left: auto; right: 0; }
+/* A calendar grid is not mirrored — weeks still run Saturday to Friday left to
+   right in Arabic calendars — but the header controls swap. */
+[dir="rtl"] .admin-datepicker-grid { direction: ltr; }
+
+/* --- cards --- */
+[dir="rtl"] .admin-order-card-total { text-align: left; }
+[dir="rtl"] .admin-order-card-phone { flex-direction: row; }
+/* The product card needs no RTL override: a CSS grid mirrors its own column
+   axis, so column 1 is already the right-hand track in Arabic. Re-assigning
+   the columns here would flip it a second time and put the image back on the
+   left. Same for the badges: flex-end is the leading corner either way. */
+
+/* --- auth screen --- */
+[dir="rtl"] .admin-auth-brand { flex-direction: row; }
+[dir="rtl"] .admin-otp-input { text-align: center; }
+
+/* --- language switcher in the dashboard --- */
+/* The switcher is a segmented control: the track carries the background and
+   the active segment is filled. Matches the storefront's version, in the
+   dashboard's palette. */
+.lang-switch-admin .lang-switch-track {
+  gap: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.lang-switch-admin .lang-switch-btn {
+  min-height: 32px;
+  padding: 5px 12px;
+  color: rgba(255, 255, 255, 0.62);
+}
+.lang-switch-admin .lang-switch-btn:hover { color: #ffffff; }
+.lang-switch-admin .lang-switch-btn.is-active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* On a light card (the Account panel and the sign-in card) the same control
+   needs dark ink to stay legible. */
+.admin-card .lang-switch-admin .lang-switch-track,
+.admin-auth-card .lang-switch-admin .lang-switch-track {
+  background: #f1f3f3;
+  border-color: var(--a-line);
+}
+.admin-card .lang-switch-admin .lang-switch-btn,
+.admin-auth-card .lang-switch-admin .lang-switch-btn { color: var(--a-muted); }
+.admin-card .lang-switch-admin .lang-switch-btn:hover,
+.admin-auth-card .lang-switch-admin .lang-switch-btn:hover { color: var(--a-ink); }
+.admin-card .lang-switch-admin .lang-switch-btn.is-active,
+.admin-auth-card .lang-switch-admin .lang-switch-btn.is-active {
+  background: #ffffff;
+  color: var(--a-gold);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.09);
+}
+
+/* The sidebar and the sign-in card give the control the full width. */
+.admin-sidebar-lang { margin-bottom: 12px; width: 100%; }
+.admin-sidebar-lang .lang-switch,
+.admin-sidebar-lang .lang-switch-track { width: 100%; }
+.admin-sidebar-lang .lang-switch-btn { flex: 1; text-align: center; }
+.admin-auth-lang { display: flex; justify-content: center; margin-top: 18px; }
+
+@media (max-width: 899.98px) {
+  .lang-switch-admin .lang-switch-btn { min-height: 40px; }
+}

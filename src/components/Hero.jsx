@@ -1,4 +1,8 @@
+import { useLang } from '../i18n/LanguageContext.jsx'
+
 function Hero({ title, subtitle, showButtons = false, showImage = false }) {
+  const { t } = useLang()
+
   return (
     <div className="hero">
       <div className="container">
@@ -9,8 +13,8 @@ function Hero({ title, subtitle, showButtons = false, showImage = false }) {
               {subtitle && <p className="mb-4">{subtitle}</p>}
               {showButtons && (
                 <p>
-                  <a href="" className="btn btn-secondary me-2">Shop Now</a>
-                  <a href="#" className="btn btn-white-outline">Explore</a>
+                  <a href="" className="btn btn-secondary me-2">{t('home.heroCta')}</a>
+                  <a href="#" className="btn btn-white-outline">{t('home.explore')}</a>
                 </p>
               )}
             </div>
@@ -18,7 +22,7 @@ function Hero({ title, subtitle, showButtons = false, showImage = false }) {
           <div className="col-lg-7">
             {showImage && (
               <div className="hero-img-wrap">
-                <img src="/images/couch.png" className="img-fluid" alt="" />
+                <img src="images/couch.png" className="img-fluid" alt="" />
               </div>
             )}
           </div>
