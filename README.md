@@ -2,6 +2,10 @@
 
 A bilingual (English / Arabic) e-commerce site for handmade paracord bracelets and accessories, with an admin dashboard and a small, security-focused REST API.
 
+**Live demo:** https://focma-project.vercel.app/
+
+> The demo runs the storefront only: products come from `products.json`, orders are sent over WhatsApp, and the admin dashboard is not available.
+
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.13-339933?logo=nodedotjs&logoColor=white)
